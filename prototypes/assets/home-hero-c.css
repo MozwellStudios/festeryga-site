@@ -1,0 +1,50 @@
+/* HOMEPAGE HERO OPTION C (Nov 30, 2026) · Documentary visual, human connection. Prototype only: prototypes/home-c/.
+   Edward: "The visual or text still have to work the second you land." The opening layer becomes an editorial frame:
+   Edward himself, in natural window light, on the right; the homepage's own headline and consultation call on the left.
+   Split composition so text never sits on the photograph (no heavy black overlay needed). A 32px blurred preview of the
+   same photograph paints instantly, so even a slow connection lands on color, not black. Copy is the homepage's own.
+   Scrolling hands off to the unchanged scene: the frame fades out (existing script), Phil's video opens, then FESTERYGA. */
+
+.hx--c { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; justify-content: stretch;
+  text-align: left; padding: 0; }
+.hx__photo { position: relative; grid-column: 2; grid-row: 1; margin: 0; overflow: hidden; background-color: #27301f; background-size: cover; background-position: 46% 30%; }
+.hx__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 30%; }
+/* localized grades only: a soft edge into the text side, and a top band for the nav and rail */
+.hx__photo::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--near-black) 0%, rgba(8,11,18,0.55) 9%, rgba(8,11,18,0) 26%),
+              linear-gradient(180deg, rgba(4,6,12,0.6) 0%, rgba(4,6,12,0) 22%); }
+.hx__in { grid-column: 1; grid-row: 1; align-self: center; position: relative; z-index: 1;
+  padding: clamp(56px, 8vh, 96px) clamp(28px, 4vw, 64px) 0 var(--pad); }
+.hx--c .eyebrow { margin-bottom: clamp(16px, 2.2vh, 26px); }
+/* "GET THE JUSTICE" holds one line in the text column (the line is 5.7em wide) */
+.hx--c .hx__h { margin: 0; font-size: clamp(48px, 6.4vw, 120px); line-height: 0.98; letter-spacing: -0.028em; text-shadow: none; }
+.hx__h .hx__l { display: block; }
+.hx__sub .nw { white-space: nowrap; }
+.hx__sub { margin: clamp(20px, 2.8vh, 30px) 0 0; font-family: var(--f-mono); font-size: clamp(12px, 0.95vw, 14px); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.82); }
+.hx__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(24px, 3.4vh, 36px); }
+.hx__tel { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-mono); font-weight: 700; font-size: clamp(16px, 1.3vw, 19px); letter-spacing: 0.04em; color: var(--cream); text-decoration: none; border-bottom: 2px solid var(--merlot); }
+.hx__tel:hover, .hx__tel:focus-visible { color: var(--bone); }
+.hx .cta { min-height: 48px; }
+.hx__cap { position: absolute; right: var(--pad); bottom: clamp(28px, 5vh, 48px); z-index: 1; margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.9); text-shadow: 0 1px 12px rgba(4,6,12,0.7); }
+
+/* the scene's top rail would repeat the supporting line and ghost over the bright window; the SCROLL cue would touch the
+   consultation button. Both are hidden while this frame is up (the call to action already invites the next move). */
+.cine__stage:has(.hx--c) .cine__rail--top, .cine__stage:has(.hx--c) .cine__cue { display: none; }
+
+/* reduced motion (scene not live): the same opening frame, still and complete */
+.cine:not(.cine--live) .cine__intro.hx { display: grid; }
+.cine:not(.cine--live) [data-cine="brand"] { display: none; }
+
+@media (max-width: 900px) {
+  /* phones and tablets: a stacked frame. Edward on top, the message on solid dark below, nothing set on the photograph */
+  .hx--c { grid-template-columns: 1fr; grid-template-rows: min(46svh, 118vw) minmax(0, 1fr); }
+  .hx__photo { grid-column: 1; grid-row: 1; }
+  .hx__photo img { object-position: 46% 24%; }
+  .hx__photo::after { background: linear-gradient(0deg, var(--near-black) 0%, rgba(8,11,18,0) 24%),
+                                  linear-gradient(180deg, rgba(4,6,12,0.55) 0%, rgba(4,6,12,0) 22%); }
+  .hx__in { grid-column: 1; grid-row: 2; align-self: start; padding: clamp(14px, 2.4vh, 28px) var(--pad) 24px; }
+  .hx--c .hx__h { font-size: clamp(42px, 14.6vw, 104px); }
+  .hx__sub { margin-top: 14px; font-size: 11px; letter-spacing: 0.16em; line-height: 1.7; }
+  .hx__act { margin-top: 18px; gap: 12px 22px; }
+  .hx__cap { display: none; }
+}

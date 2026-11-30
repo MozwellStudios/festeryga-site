@@ -1,0 +1,42 @@
+/* HOMEPAGE HERO OPTION B (Nov 30, 2026) · Typography-first, immediate impact. Prototype only: prototypes/home-b/.
+   Edward: "You land on a black screen." The opening layer of the existing cinematic scene now carries the whole message the
+   moment the page loads: the headline at full scale and full sharpness, one supporting line and the consultation call, set
+   flush left in the lower third over a lit (not black) stage. Copy is the homepage's own. Nothing waits on animation or video.
+   Scrolling hands off to the unchanged scene: the layer fades out (existing script), Phil's video opens, then FESTERYGA. */
+
+.hx--b { align-items: flex-start; justify-content: flex-end; text-align: left;
+  padding: 0 var(--pad) clamp(76px, 12vh, 128px); }
+/* the stage is lit, not empty: warm light top right, a low merlot glow left, both very soft and inside the opening layer */
+.hx--b::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 74% at 84% 10%, rgba(200,193,176,0.2), transparent 64%),
+    radial-gradient(ellipse 72% 62% at 0% 100%, rgba(122,27,58,0.4), transparent 68%),
+    linear-gradient(180deg, rgba(8,11,18,0) 0%, rgba(4,6,12,0.35) 100%); }
+.hx__in { position: relative; width: 100%; max-width: 1360px; }
+.hx--b .eyebrow { margin-bottom: clamp(18px, 2.4vh, 28px); }
+.hx--b .hx__h { margin: 0; font-size: clamp(64px, 12.4vw, 200px); line-height: 0.98; letter-spacing: -0.028em; text-shadow: none; }
+.hx__h .hx__l { display: block; }
+.hx__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: clamp(22px, 3vh, 34px) 0 0; padding-top: clamp(18px, 2.4vh, 26px);
+  border-top: 1px solid rgba(200,193,176,0.18); }
+.hx__sub .nw { white-space: nowrap; }
+.hx__sub { margin: 0; font-family: var(--f-mono); font-size: clamp(12px, 1vw, 14px); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.82); }
+.hx__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-left: auto; }
+.hx__tel { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-mono); font-weight: 700; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: 0.04em; color: var(--cream); text-decoration: none; border-bottom: 2px solid var(--merlot); }
+.hx__tel:hover, .hx__tel:focus-visible { color: var(--bone); }
+.hx .cta { min-height: 48px; }
+
+/* reduced motion (scene not live): the same opening frame, still and complete */
+.cine:not(.cine--live) .cine__intro.hx { display: flex; }
+.cine:not(.cine--live) [data-cine="brand"] { display: none; }
+
+@media (max-width: 900px) {
+  .hx--b { padding-bottom: clamp(56px, 9vh, 96px); }
+  /* "GET THE JUSTICE" holds one line at every phone width (measured: the line is 5.7em wide) */
+  .hx--b .hx__h { font-size: clamp(44px, 15vw, 120px); }
+  .hx__meta { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 18px; padding-top: 16px; }
+  .hx__sub { font-size: 11px; letter-spacing: 0.16em; line-height: 1.7; }
+  .hx__act { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 12px; }
+  /* the scene's SCROLL cue would sit on the phone number; the call to action already invites the next move */
+  .cine__stage:has(.hx--b) .cine__cue { display: none; }
+}
+@media (max-width: 380px) { .hx--b .eyebrow { font-size: 9px; letter-spacing: 0.2em; } }
