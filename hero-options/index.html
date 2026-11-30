@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Homepage Openings | Festeryga Law</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../images/ef-monogram-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --black: #04060C; --near: #080B12; --iron: #282C36; --cream: #EFEADE; --bone: #C8C1B0; --merlot: #7A1B3A; }
+  * { box-sizing: border-box; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { margin: 0; min-height: 100svh; background: var(--black); color: var(--cream); font: 400 17px/1.6 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto; padding: 22px 24px; border-bottom: 1px solid var(--iron); }
+  .brand { font-weight: 600; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; }
+  .note { font-size: 14px; color: var(--bone); }
+  main { max-width: 1180px; margin: 0 auto; padding: clamp(40px, 7vw, 88px) 24px clamp(48px, 8vw, 96px); }
+  h1 { margin: 0; font: 400 clamp(46px, 7.4vw, 96px)/1.04 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+  .lede { margin: 16px 0 0; max-width: 52ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--bone); }
+  ol { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  a.opt { display: flex; flex-direction: column; height: 100%; min-height: 260px; padding: 26px 26px 24px; background: var(--near); border: 1px solid var(--iron); border-top: 3px solid var(--iron); color: inherit; text-decoration: none; transition: border-color .3s ease, background-color .3s ease; }
+  a.opt:hover, a.opt:focus-visible { border-color: var(--merlot); border-top-color: var(--merlot); background: #0C0F17; }
+  a.opt:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  .k { font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone); }
+  h2 { margin: 14px 0 0; font: 400 clamp(30px, 3vw, 40px)/1.08 Anton, 'Arial Narrow', sans-serif; text-transform: uppercase; }
+  .d { margin: 12px 0 0; font-size: 16px; color: var(--bone); }
+  .go { margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: var(--cream); }
+  .go::after { content: ''; width: 18px; height: 2px; background: var(--merlot); }
+  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; font-size: 14px; color: var(--bone); }
+  @media (max-width: 860px) { ol { grid-template-columns: 1fr; } a.opt { min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { a.opt { transition: none; } }
+</style>
+</head>
+<body>
+<header><span class="brand">Festeryga Law</span><span class="note">Design review</span></header>
+<main>
+  <h1>Homepage openings</h1>
+  <p class="lede">Three ways to land on the homepage. Each opens the full working site; only the first screen is different.</p>
+  <ol>
+    <li><a class="opt" href="../index.html"><span class="k">Option A</span><h2>Original</h2><p class="d">The current cinematic opening.</p><span class="go">Open option A</span></a></li>
+    <li><a class="opt" href="../prototypes/home-b/"><span class="k">Option B</span><h2>Typography first</h2><p class="d">The headline and consultation call, full scale from the first second.</p><span class="go">Open option B</span></a></li>
+    <li><a class="opt" href="../prototypes/home-c/"><span class="k">Option C</span><h2>Documentary visual</h2><p class="d">Edward in natural light beside the headline and consultation call.</p><span class="go">Open option C</span></a></li>
+  </ol>
+</main>
+<footer>Review preview only. The contact form does not send.</footer>
+</body>
+</html>
