@@ -92,7 +92,7 @@ ul { list-style: none; }
 }
 .vbg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background-size: cover; background-position: center; }
 .vbg iframe { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.78vh; border: 0; pointer-events: none; }
-.cine__vbg { filter: contrast(1.02) brightness(0.87); background-image: url('./images/hero-bg.jpg'); }
+.cine__vbg { filter: contrast(1.02) brightness(0.87); background-image: url('https://i.vimeocdn.com/video/2192327084-a609ef0475fb91005659dbfa22a23e242f4e22913996515bcf5f945a1d01735e-d_1280?region=us'); }
 .cine { position: relative; background: var(--near-black); }
 .cine.cine--live { height: 320vh; }
 .cine__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--near-black); }
@@ -124,6 +124,81 @@ ul { list-style: none; }
 .cine__cue .meta { color: rgba(200,193,176,0.6); }
 .cine__cue span.bar { display: block; width: 1px; height: 30px; background: linear-gradient(to bottom, var(--merlot), transparent); }
 .cine:not(.cine--live) .cine__cue { display: none; }
+
+/* HOMEPAGE OPENING (launch-dec31, Dec 10 2026). Option B typography first, approved by Edward, refined:
+   "WHEN IT'S EVERYTHING." leads, "Get the justice you deserve." supports, CTA and phone in the first frame.
+   The stage is a real photograph (Edward with a case file, natural color), heavily graded so the type leads,
+   with two slow compositor-only motions: a 48s push-in and a 26s drift of warm window light.
+   It paints complete without video or JS: type first, a 24px blurred preview, then the photo.
+   Accent: --hx-lamp, a muted brass taken from the lamps in Phil's film. Hero only: eyebrow, the meta rule, the light.
+   Set --hx-lamp: var(--bone) to remove the new hue. Merlot keeps every action (CTA, phone underline, glow). */
+:root { --hx-lamp: #C9A26B; }
+/* the 64px nav sits above the sticky stage on load, so the stage's last 64px start below the fold */
+.hx--b { align-items: flex-start; justify-content: flex-end; text-align: left; padding: 0 var(--pad) calc(64px + clamp(16px, 4vh, 56px)); }
+.hx--b::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 72% 62% at 0% 100%, rgba(122,27,58,0.38), transparent 68%); }
+.hx__bg { position: absolute; inset: 0; z-index: -2; overflow: hidden; background-color: #1E1812; background-size: cover; background-position: 18% 30%; }
+.hx__bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 18% 30%;
+  filter: saturate(0.72) brightness(0.56) contrast(1.08); transform-origin: 24% 36%; animation: hxPush 48s ease-in-out infinite alternate; }
+.hx__bg::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(4,6,12,0.95) 0%, rgba(4,6,12,0.78) 30%, rgba(4,6,12,0.22) 64%, rgba(4,6,12,0.58) 100%),
+              linear-gradient(90deg, rgba(4,6,12,0.5) 0%, rgba(4,6,12,0) 50%, rgba(4,6,12,0.32) 100%); }
+.hx__light { position: absolute; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 30% 46% at 72% 30%, rgba(201,162,107,0.22), rgba(201,162,107,0.06) 46%, transparent 72%);
+  animation: hxSweep 26s ease-in-out infinite alternate; }
+@keyframes hxPush { from { transform: scale(1.03); } to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); } }
+@keyframes hxSweep { from { transform: translate3d(-5%, 2%, 0); opacity: 0.6; } to { transform: translate3d(7%, -3%, 0); opacity: 1; } }
+/* the call to action already invites the next move; the SCROLL cue would crowd the meta row. The top rail repeats
+   the meta line and would sit on the photograph, so both step aside while this opening is in place. */
+.cine__stage:has(.hx--b) .cine__cue, .cine__stage:has(.hx--b) .cine__rail--top { display: none; }
+.cine.hx-idle .hx__bg img, .cine.hx-idle .hx__light { animation-play-state: paused; }
+.hx__in { position: relative; width: 100%; max-width: 1360px; }
+.hx--b .eyebrow { margin-bottom: clamp(16px, 2.2vh, 26px); color: var(--hx-lamp); }
+.hx--b .hx__h { margin: 0; font-size: clamp(64px, min(12.4vw, 21vh), 200px); line-height: 0.95; letter-spacing: -0.028em; text-shadow: 0 2px 30px rgba(4,6,12,0.45); }
+.hx__h .hx__l { display: block; }
+.hx__sup { margin: clamp(12px, 1.8vh, 20px) 0 0; font-family: var(--f-anton); text-transform: uppercase; font-weight: 400;
+  font-size: clamp(22px, min(2.9vw, 5vh), 44px); line-height: 1.05; letter-spacing: 0.01em; color: rgba(239,234,222,0.9); }
+.hx__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: clamp(20px, 3vh, 32px) 0 0; padding-top: clamp(16px, 2.2vh, 24px);
+  border-top: 1px solid color-mix(in srgb, var(--hx-lamp) 42%, transparent); }
+.hx__sub .nw { white-space: nowrap; }
+.hx__sub { margin: 0; font-family: var(--f-mono); font-size: clamp(12px, 1vw, 14px); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.84); }
+.hx__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-left: auto; }
+.hx__tel { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-mono); font-weight: 700; font-size: clamp(16px, 1.4vw, 20px); letter-spacing: 0.04em; color: var(--cream); text-decoration: none; border-bottom: 2px solid var(--merlot); }
+.hx__tel:hover, .hx__tel:focus-visible { color: var(--bone); }
+.hx .cta { min-height: 48px; }
+/* reduced motion or no JS (scene not live): the same opening frame, still and complete */
+.cine:not(.cine--live) .cine__intro.hx { display: flex; }
+.cine:not(.cine--live) [data-cine="brand"] { display: none; }
+/* mid-scroll beat over Phil: a documentary lower third (existing strings), no headline repeat */
+/* the scene script positions this layer with translate(-50%,-50%), so it is anchored at the stage center */
+.cine__when.cine__chyron { left: 50%; top: 50%; width: 100%; height: 100%; padding: 0 var(--pad) clamp(88px, 14vh, 140px);
+  display: flex; align-items: flex-end; justify-content: flex-start; text-align: left; font: inherit; text-transform: none; text-shadow: none; pointer-events: none; }
+.chy { padding-left: 18px; border-left: 2px solid var(--merlot); }
+.chy .eyebrow { color: var(--bone); }
+.chy__name { margin: 10px 0 0; font-family: var(--f-anton); text-transform: uppercase; font-size: clamp(28px, 3.4vw, 52px); line-height: 1; color: var(--cream); text-shadow: 0 2px 24px rgba(4,6,12,0.6); }
+.chy__tag { margin: 8px 0 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.82); }
+@media (max-width: 900px) {
+  .hx--b { padding-bottom: calc(64px + clamp(14px, 3vh, 40px)); }
+  .hx--b .hx__h { font-size: clamp(40px, min(17.5vw, 19vh), 120px); }
+  .hx__sup { font-size: clamp(18px, min(6.2vw, 6vh), 34px); }
+  .hx__meta { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 16px; padding-top: 14px; }
+  .hx__sub { font-size: 11px; letter-spacing: 0.16em; line-height: 1.7; }
+  .hx__act { margin-left: 0; flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+@media (max-width: 759px) {
+  .hx__bg, .hx__bg img { background-position: 40% 20%; object-position: 40% 20%; }
+  .hx__bg::after { background: linear-gradient(0deg, rgba(4,6,12,0.96) 0%, rgba(4,6,12,0.9) 42%, rgba(4,6,12,0.3) 68%, rgba(4,6,12,0.55) 100%); }
+  .hx__light { background: radial-gradient(ellipse 60% 34% at 70% 16%, rgba(201,162,107,0.2), transparent 70%); }
+}
+@media (max-width: 380px) { .hx--b .eyebrow { letter-spacing: 0.14em; } .hx .cta { letter-spacing: 0.16em; } }
+/* phones held sideways: headline, supporting line, then the call and the phone on one row */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hx--b .eyebrow, .hx__sub { display: none; }
+  .hx__meta { margin-top: 10px; padding-top: 10px; }
+  .hx__act { flex-direction: row; align-items: center; gap: 10px 24px; }
+}
+/* short phones: the supporting meta line steps aside so the call and the phone stay in the first frame */
+@media (max-width: 759px) and (max-height: 640px) { .hx__sub { display: none; } .hx__meta { gap: 10px; } }
 .board { position: relative; min-height: 920px; background: var(--black); overflow: hidden; display: flex; align-items: center; }
 .board__shader { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; background: var(--black); }
 .board__grade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(4,6,12,0.72) 100%); }
@@ -179,10 +254,15 @@ ul { list-style: none; }
 .atty__bg { position: absolute; inset: -22% 0; z-index: 0; background: url('./images/interstitial-bg.jpg') center/cover; filter: contrast(1.05) brightness(0.78); will-change: transform; }
 .atty__bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(4,6,12,0) 0%, rgba(4,6,12,0.5) 58%, rgba(4,6,12,0.92) 100%); }
 .atty__spot { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 46% 62% at 50% 45%, rgba(214,205,188,0.16), transparent 64%); }
-.atty__word { position: absolute; top: 40%; z-index: 1; margin: 0; font-family: var(--f-anton); font-weight: 400; font-size: clamp(50px, 10vw, 172px); line-height: 0.9; letter-spacing: -0.02em; color: rgba(239,234,222,0.06); -webkit-text-stroke: 1.2px rgba(239,234,222,0.44); white-space: nowrap; pointer-events: none; user-select: none; will-change: transform; }
-.atty__word--l { right: 57%; text-align: right; }
-.atty__word--r { right: 5%; text-align: right; }
-@media (max-width: 767px) { .atty__word { font-size: 15vw; } .atty__word--l { right: auto; left: var(--pad); text-align: left; } .atty__word--r { right: var(--pad); } }
+.atty__word { position: absolute; top: 40%; z-index: 1; margin: 0; font-family: var(--f-anton); font-weight: 400; font-size: clamp(50px, min(10vw, 13vh), 172px); line-height: 0.9; letter-spacing: -0.02em; color: rgba(239,234,222,0.06); -webkit-text-stroke: 1.2px rgba(239,234,222,0.44); white-space: nowrap; pointer-events: none; user-select: none; will-change: transform; }
+.atty__word--l { right: calc(50% + var(--atty-gap)); text-align: right; }
+.atty__word--r { left: calc(50% + var(--atty-gap)); text-align: left; }
+/* TOP 40 / UNDER 40 mirror each other across Edward's centerline. Edward's cutout scales with the stage height,
+   so the gap does too (capped by width on narrow screens); each word tucks the same distance behind his shoulders. */
+.atty { --atty-gap: min(14vh, 9vw); }
+/* portrait screens: Edward fills the width, so at chest height the words would be buried behind him.
+   They move into the band above his head, still mirrored on his centerline and still behind the cutout. */
+@media (max-aspect-ratio: 4/5) { .atty { --atty-gap: 3.2vw; } .atty__word { top: calc(64px + 2.2vh); font-size: clamp(36px, 10.4vw, 96px); } }
 .atty__cut { position: relative; z-index: 2; height: 90%; max-height: 96vh; width: auto; max-width: none; object-fit: contain; object-position: bottom center; filter: contrast(1.05) drop-shadow(0 30px 70px rgba(0,0,0,0.75)); will-change: transform; }
 .atty__cue { position: absolute; left: 50%; bottom: 30px; z-index: 4; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 9px; }
 .atty__cue .meta { color: rgba(200,193,176,0.55); }
@@ -483,6 +563,8 @@ ul { list-style: none; }
 <link rel="icon" type="image/png" sizes="32x32" href="images/ef-monogram-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/ef-monogram-192x192.png">
 <link rel="apple-touch-icon" href="images/ef-monogram-180x180.png">
+<link rel="preload" as="image" href="images/hero-still-1280.jpg" imagesrcset="images/hero-still-1280.jpg 1280w, images/hero-still-2048.jpg 2048w" imagesizes="100vw" media="(min-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-still-m.jpg" media="(max-width: 759px)" fetchpriority="high">
 </head>
 <body>
 
@@ -551,19 +633,31 @@ ul { list-style: none; }
       <div class="cine__grade" aria-hidden="true"></div>
       <div class="grain" aria-hidden="true"></div>
     </div>
-    <h2 class="cine__when" data-cine="when">WHEN IT'S<br>EVERYTHING.</h2>
+    <div class="cine__when cine__chyron" data-cine="when">
+      <div class="chy"><span class="eyebrow">IN THEIR WORDS</span><p class="chy__name">Phil Witman</p><p class="chy__tag">Client Testimony</p></div>
+    </div>
     <div class="cine__brand" data-cine="brand">
       <span class="eyebrow">PERSONAL INJURY &nbsp;·&nbsp; TEXAS TRIAL</span>
-      <h1 class="cine__wordmark">FESTERYGA</h1>
+      <p class="cine__wordmark">FESTERYGA</p>
       <p class="cine__tagline">A HOUSTON TRIAL LAWYER</p>
       <div class="cine__actions">
         <a href="#closing" class="cta">SCHEDULE A CONSULTATION</a>
         <a href="tel:+17134144042" class="phone-type">(713) 414-4042</a>
       </div>
     </div>
-    <div class="cine__intro" data-cine="intro">
-      <span class="eyebrow">PERSONAL INJURY &nbsp;·&nbsp; TEXAS TRIAL</span>
-      <h1 class="cine__introline">GET THE JUSTICE<br>YOU DESERVE.</h1>
+    <div class="cine__intro hx hx--b" data-cine="intro">
+      <div class="hx__bg" aria-hidden="true" style="background-image:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAQABgDASIAAhEBAxEB/8QAGAAAAgMAAAAAAAAAAAAAAAAAAAYEBQf/xAAlEAABAwMEAgIDAAAAAAAAAAABAgMRAAQFEiExQQaRE2EUIvD/xAAWAQEBAQAAAAAAAAAAAAAAAAAEAQL/xAAcEQEAAgEFAAAAAAAAAAAAAAABAAIREhMhQVH/2gAMAwEAAhEDEQA/AIuUy9rd55LTDSlNsIEFpakySEmIHY0gDnfqr7BIYetLq5dSFPt2oA1HVoP7zB377+6zDIPJuckt5Z1BYBVM8+5PumDGeQfjY123Wy6HHQka0wqQCR9Ecx6ou3pxYiFyoxnv/HV3dy498gWhZBChsTBG563BmaKXLjy9lwFtdp8iQ0W0qICVA8A98R/c0VSj2THHs//Z')">
+        <picture><source media="(max-width: 759px)" srcset="images/hero-still-m.jpg"><img src="images/hero-still-1280.jpg" srcset="images/hero-still-1280.jpg 1280w, images/hero-still-2048.jpg 2048w" sizes="100vw" alt="" width="1280" height="853" fetchpriority="high" decoding="async"></picture>
+      </div>
+      <div class="hx__light" aria-hidden="true"></div>
+      <div class="hx__in">
+        <span class="eyebrow">PERSONAL INJURY &nbsp;·&nbsp; TEXAS TRIAL</span>
+        <h1 class="cine__introline hx__h"><span class="hx__l">WHEN IT'S</span> <span class="hx__l">EVERYTHING.</span></h1>
+        <p class="hx__sup">GET THE JUSTICE YOU DESERVE.</p>
+        <div class="hx__meta"><p class="hx__sub"><span class="nw">A HOUSTON TRIAL LAWYER</span> &nbsp;·&nbsp; <span class="nw">NO FEE UNLESS WE WIN</span> &nbsp;·&nbsp; <span class="nw">ENG / ESP</span></p>
+        <div class="hx__act"><a href="#closing" class="cta">SCHEDULE A CONSULTATION</a><a href="tel:+17134144042" class="hx__tel">(713) 414-4042</a></div>
+        </div>
+      </div>
     </div>
     <div class="cine__rail cine__rail--top">
       <span class="meta">A HOUSTON TRIAL LAWYER</span>
@@ -827,7 +921,7 @@ ul { list-style: none; }
           <span class="vidcard__meta"><span class="vidcard__name">Julianna Luna</span><span class="vidcard__tag">Client Testimony</span></span>
         </button>
         <button class="vidcard" type="button" data-vimeo="1219991563">
-          <div class="vidcard__img" style="background-image:url('./images/IMG_2975-2048x1365.jpg.jpeg')" aria-hidden="true"></div>
+          <div class="vidcard__img" style="background-image:url('https://i.vimeocdn.com/video/2192327084-a609ef0475fb91005659dbfa22a23e242f4e22913996515bcf5f945a1d01735e-d_1280?region=us')" aria-hidden="true"></div>
           <span class="vidcard__play" aria-hidden="true"></span>
           <span class="vidcard__bar" aria-hidden="true"></span>
           <span class="vidcard__meta"><span class="vidcard__name">Phil Witman</span><span class="vidcard__tag">Client Testimony</span></span>
@@ -1056,7 +1150,7 @@ ul { list-style: none; }
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var pos = gl.getAttribLocation(prog, 'position'); gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
     var uRes = gl.getUniformLocation(prog, 'u_resolution'), uTime = gl.getUniformLocation(prog, 'u_time'), uGrain = gl.getUniformLocation(prog, 'u_grain'), uColors = gl.getUniformLocation(prog, 'u_colors');
-    var colors = new Float32Array([0.478, 0.106, 0.227, 0.361, 0.067, 0.157, 0.722, 0.208, 0.373]); 
+    var colors = new Float32Array([0.478, 0.106, 0.227, 0.361, 0.067, 0.157, 0.361, 0.067, 0.157]); 
     function resize() { var dpr = Math.min(window.devicePixelRatio || 1, 1.5); canvas.width = Math.max(1, canvas.clientWidth * dpr); canvas.height = Math.max(1, canvas.clientHeight * dpr); gl.viewport(0, 0, canvas.width, canvas.height); }
     resize(); window.addEventListener('resize', resize);
     function frame(time) {
@@ -1124,6 +1218,7 @@ ul { list-style: none; }
         el.style.filter = iP > 0.001 ? 'blur(' + (20 * iP).toFixed(1) + 'px)' : 'none';
         el.style.visibility = iOp <= 0.01 ? 'hidden' : 'visible';
       });
+      sec.classList.toggle('hx-idle', iOp <= 0.01);
       if (grid) grid.style.opacity = (1 - map(p, 0.06, 0.34)).toFixed(3);
       if (cue) cue.style.opacity = (1 - map(p, 0, 0.12)).toFixed(3);
       var c = eInOut(map(p, 0.05, 0.40));
