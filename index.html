@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Festeryga Law. A Houston trial lawyer. Edward Festeryga personally leads every case.">
 <title>Festeryga Law · A Houston Trial Lawyer</title>
+<link rel="canonical" href="https://festeryga.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Festeryga Law">
+<meta property="og:title" content="Festeryga Law · A Houston Trial Lawyer">
+<meta property="og:description" content="Festeryga Law. A Houston trial lawyer. Edward Festeryga personally leads every case.">
+<meta property="og:url" content="https://festeryga.com/">
+<meta property="og:image" content="https://festeryga.com/images/hero-still-1280.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "LegalService", "@id": "https://festeryga.com/#firm", "name": "Festeryga Law", "url": "https://festeryga.com/", "telephone": "+1-713-414-4042", "email": "edward@festeryga.com", "image": "https://festeryga.com/images/hero-bg.jpg", "address": {"@type": "PostalAddress", "streetAddress": "2525 North Loop W., Suite 510C", "addressLocality": "Houston", "addressRegion": "TX", "postalCode": "77008", "addressCountry": "US"}, "areaServed": {"@type": "State", "name": "Texas"}, "availableLanguage": ["English", "Spanish"], "founder": {"@type": "Person", "name": "Edward Festeryga", "jobTitle": "Founding attorney"}}, {"@type": "WebSite", "@id": "https://festeryga.com/#site", "url": "https://festeryga.com/", "name": "Festeryga Law", "publisher": {"@id": "https://festeryga.com/#firm"}, "inLanguage": "en-US"}]}</script>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +95,14 @@ ul { list-style: none; }
 .nav__phone { font-family: var(--f-mono); font-weight: 700; font-size: 12px; letter-spacing: 0.02em; color: var(--cream); white-space: nowrap; }
 .nav__cta { padding: 10px 18px; font-size: 10px; gap: 10px; }
 .nav__toggle { display: none; }
+/* 320-371px: brand, CONTACT and the menu button did not fit (the page widened to 369px and phones zoomed out).
+   Same treatment the interior nav got in Phase C, scoped to this classic nav. */
+@media (max-width: 371px) {
+  .nav--classic .nav__inner { gap: 10px; }
+  .nav--classic .nav__right { gap: 6px; }
+  .nav--classic .nav__brand { letter-spacing: 0.18em; }
+  .nav--classic .nav__cta { padding: 10px 12px; letter-spacing: 0.16em; }
+}
 @media (max-width: 1080px) {
   .nav__links, .nav__phone { display: none; }
   .nav__inner { padding: 0 var(--pad); }
