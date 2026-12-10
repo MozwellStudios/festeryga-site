@@ -147,9 +147,8 @@ ul { list-style: none; }
    The stage is a real photograph (Edward with a case file, natural color), heavily graded so the type leads,
    with two slow compositor-only motions: a 48s push-in and a 26s drift of warm window light.
    It paints complete without video or JS: type first, a 24px blurred preview, then the photo.
-   Accent: --hx-lamp, a muted brass taken from the lamps in Phil's film. Hero only: eyebrow, the meta rule, the light.
-   Set --hx-lamp: var(--bone) to remove the new hue. Merlot keeps every action (CTA, phone underline, glow). */
-:root { --hx-lamp: #C9A26B; }
+   Palette: the established system only. Merlot #7A1B3A for every action and the low glow; cream and bone for type,
+   labels and rules; the drifting light is untinted (cream at low strength). No added accent hue (Edwin, Dec 10). */
 /* the 64px nav sits above the sticky stage on load, so the stage's last 64px start below the fold */
 .hx--b { align-items: flex-start; justify-content: flex-end; text-align: left; padding: 0 var(--pad) calc(64px + clamp(16px, 4vh, 56px)); }
 .hx--b::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -161,7 +160,7 @@ ul { list-style: none; }
   background: linear-gradient(0deg, rgba(4,6,12,0.95) 0%, rgba(4,6,12,0.78) 30%, rgba(4,6,12,0.22) 64%, rgba(4,6,12,0.58) 100%),
               linear-gradient(90deg, rgba(4,6,12,0.5) 0%, rgba(4,6,12,0) 50%, rgba(4,6,12,0.32) 100%); }
 .hx__light { position: absolute; inset: -20%; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 30% 46% at 72% 30%, rgba(201,162,107,0.22), rgba(201,162,107,0.06) 46%, transparent 72%);
+  background: radial-gradient(ellipse 30% 46% at 72% 30%, rgba(239,234,222,0.12), rgba(239,234,222,0.04) 46%, transparent 72%);
   animation: hxSweep 26s ease-in-out infinite alternate; }
 @keyframes hxPush { from { transform: scale(1.03); } to { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); } }
 @keyframes hxSweep { from { transform: translate3d(-5%, 2%, 0); opacity: 0.6; } to { transform: translate3d(7%, -3%, 0); opacity: 1; } }
@@ -170,13 +169,13 @@ ul { list-style: none; }
 .cine__stage:has(.hx--b) .cine__cue, .cine__stage:has(.hx--b) .cine__rail--top { display: none; }
 .cine.hx-idle .hx__bg img, .cine.hx-idle .hx__light { animation-play-state: paused; }
 .hx__in { position: relative; width: 100%; max-width: 1360px; }
-.hx--b .eyebrow { margin-bottom: clamp(16px, 2.2vh, 26px); color: var(--hx-lamp); }
+.hx--b .eyebrow { margin-bottom: clamp(16px, 2.2vh, 26px); color: var(--bone); }
 .hx--b .hx__h { margin: 0; font-size: clamp(64px, min(12.4vw, 21vh), 200px); line-height: 0.95; letter-spacing: -0.028em; text-shadow: 0 2px 30px rgba(4,6,12,0.45); }
 .hx__h .hx__l { display: block; }
 .hx__sup { margin: clamp(12px, 1.8vh, 20px) 0 0; font-family: var(--f-anton); text-transform: uppercase; font-weight: 400;
   font-size: clamp(22px, min(2.9vw, 5vh), 44px); line-height: 1.05; letter-spacing: 0.01em; color: rgba(239,234,222,0.9); }
 .hx__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: clamp(20px, 3vh, 32px) 0 0; padding-top: clamp(16px, 2.2vh, 24px);
-  border-top: 1px solid color-mix(in srgb, var(--hx-lamp) 42%, transparent); }
+  border-top: 1px solid rgba(200,193,176,0.3); }
 .hx__sub .nw { white-space: nowrap; }
 .hx__sub { margin: 0; font-family: var(--f-mono); font-size: clamp(12px, 1vw, 14px); letter-spacing: 0.22em; text-transform: uppercase; color: rgba(239,234,222,0.84); }
 .hx__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-left: auto; }
@@ -205,7 +204,7 @@ ul { list-style: none; }
 @media (max-width: 759px) {
   .hx__bg, .hx__bg img { background-position: 40% 20%; object-position: 40% 20%; }
   .hx__bg::after { background: linear-gradient(0deg, rgba(4,6,12,0.96) 0%, rgba(4,6,12,0.9) 42%, rgba(4,6,12,0.3) 68%, rgba(4,6,12,0.55) 100%); }
-  .hx__light { background: radial-gradient(ellipse 60% 34% at 70% 16%, rgba(201,162,107,0.2), transparent 70%); }
+  .hx__light { background: radial-gradient(ellipse 60% 34% at 70% 16%, rgba(239,234,222,0.11), transparent 70%); }
 }
 @media (max-width: 380px) { .hx--b .eyebrow { letter-spacing: 0.14em; } .hx .cta { letter-spacing: 0.16em; } }
 /* phones held sideways: headline, supporting line, then the call and the phone on one row */
